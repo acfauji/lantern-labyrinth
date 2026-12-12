@@ -109,7 +109,6 @@ export function drawHud(ctx, state, extra) {
     const alpha = Math.min(1, state.messageTimer * 2);
     ctx.globalAlpha = alpha;
     ctx.fillStyle = '#0e1a26';
-    const width = ctx.measureText ? 0 : 0;
     ctx.font = `600 17px ${FONT}`;
     const textWidth = ctx.measureText(state.message).width;
     ctx.fillRect(VIEW.width / 2 - textWidth / 2 - 18, HUD_HEIGHT + 14, textWidth + 36, 36);

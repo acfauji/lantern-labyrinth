@@ -86,7 +86,9 @@ export function buildGallery() {
 /** Stage the named scene on `state`; returns nothing, the state carries the frame. */
 export function stageShot(name, state) {
   if (name === 'cover') {
-    advance(state, 24, (s) => keysHeld(s.levelData) >= 2);
+    state.player.invulnerable = 9999;
+    advance(state, 90, (s) => keysHeld(s.levelData) >= 3);
+    advance(state, 90, (s) => Math.hypot(s.player.x - s.levelData.exit.x, s.player.y - s.levelData.exit.y) <= 4);
     // Keep the still alive: a screenshot scene wants the chase, not a death.
     state.status = 'play';
     state.lives = 3;
