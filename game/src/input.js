@@ -1,0 +1,59 @@
+// Keyboard and pointer input. A held direction is the most recent one pressed;
+// one-shot presses (confirm, pause) are queued as bit flags and taken once by the
+// loop, so a press between two frames is never lost and never counted twice.
+
+export const ACTION_CONFIRM = 1;
+export const ACTION_PAUSE = 2;
+
+const DIRECTION_KEYS = {
+  ArrowUp: 0, KeyW: 0,
+  ArrowRight: 1, KeyD: 1,
+  ArrowDown: 2, KeyS: 2,
+  ArrowLeft: 3, KeyA: 3,
+};
+const CONFIRM = new Set(['Space', 'Enter']);
+const PAUSE = new Set(['KeyP', 'Escape']);
+
+export function createInput(target) {
+  const held = [];
+  let actions = 0;
+
+  window.addEventListener('keydown', (event) => {
+    if (event.code in DIRECTION_KEYS) {
+      const dir = DIRECTION_KEYS[event.code];
+      const at = held.indexOf(dir);
+      if (at !== -1) held.splice(at, 1);
+      held.push(dir);
+    } else if (CONFIRM.has(event.code)) {
+      if (!event.repeat) actions |= ACTION_CONFIRM;
+    } else if (PAUSE.has(event.code)) {
+      if (!event.repeat) actions |= ACTION_PAUSE;
+    } else {
+      return;
+    }
+    event.preventDefault();
+  });
+  window.addEventListener('keyup', (event) => {
+    if (event.code in DIRECTION_KEYS) {
+      const at = held.indexOf(DIRECTION_KEYS[event.code]);
+      if (at !== -1) held.splice(at, 1);
+    }
+  });
+  window.addEventListener('blur', () => {
+    held.length = 0;
+  });
+  target.addEventListener('pointerdown', () => {
+    actions |= ACTION_CONFIRM;
+  });
+
+  return {
+    direction() {
+      return held.length > 0 ? held[held.length - 1] : -1;
+    },
+    takeActions() {
+      const taken = actions;
+      actions = 0;
+      return taken;
+    },
+  };
+}
