@@ -56,7 +56,6 @@ requireDir(join(ROOT, 'game'), 'game/');
 requireDir(join(ROOT, 'screenshots'), 'screenshots/');
 mkdirSync(OUTPUT, { recursive: true });
 
-if (existsSync(join(OUTPUT, 'game'))) cpSync(join(OUTPUT, 'game'), join(OUTPUT, 'game'), { recursive: true, force: true });
 const gameFiles = mirror(join(ROOT, 'game'), join(OUTPUT, 'game'));
 const shotFiles = mirror(join(ROOT, 'screenshots'), join(OUTPUT, 'screenshots'));
 
