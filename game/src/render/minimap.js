@@ -100,6 +100,19 @@ export function drawMinimap(ctx, state) {
     ctx.fillRect(ox + key.x * CELL + 1.5, oy + key.y * CELL + 1.5, CELL - 3, CELL - 3);
   }
 
+  for (const mark of state.chalk ?? []) {
+    const mx = ox + mark.x * CELL;
+    const my = oy + mark.y * CELL;
+    ctx.strokeStyle = 'rgba(226,236,248,0.9)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(mx + 1, my + 1);
+    ctx.lineTo(mx + CELL - 1, my + CELL - 1);
+    ctx.moveTo(mx + CELL - 1, my + 1);
+    ctx.lineTo(mx + 1, my + CELL - 1);
+    ctx.stroke();
+  }
+
   const at = ox + px * CELL + CELL / 2;
   const bt = oy + py * CELL + CELL / 2;
   ctx.fillStyle = PALETTE.lantern;

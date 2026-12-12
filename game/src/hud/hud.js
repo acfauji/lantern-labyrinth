@@ -130,10 +130,16 @@ export function drawLegend(ctx) {
     ['#8ad4ff', 'oil'],
     ['#58e6c0', 'exit'],
   ];
+  const tools = [
+    ['F', 'flare'],
+    ['C', 'chalk'],
+  ];
   ctx.font = `600 14px ${FONT}`;
   const gap = 30;
   let width = 24;
   for (const [, name] of items) width += ctx.measureText(name).width + gap;
+  width += 26;
+  for (const [key, name] of tools) width += ctx.measureText(key + ' ' + name).width + gap;
   const x0 = (VIEW.width - width + gap) / 2;
   const y = VIEW.height - 30;
   ctx.fillStyle = 'rgba(8,13,21,0.88)';
@@ -151,5 +157,12 @@ export function drawLegend(ctx) {
     ctx.fillStyle = PALETTE.text;
     ctx.fillText(name, x + 15, y + 1);
     x += 15 + ctx.measureText(name).width + gap;
+  }
+  for (const [key, name] of tools) {
+    ctx.fillStyle = PALETTE.lantern;
+    ctx.fillText(key, x, y + 1);
+    ctx.fillStyle = PALETTE.muted;
+    ctx.fillText(name, x + ctx.measureText(key).width + 6, y + 1);
+    x += ctx.measureText(key).width + 6 + ctx.measureText(name).width + gap;
   }
 }

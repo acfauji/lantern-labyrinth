@@ -4,6 +4,8 @@
 
 export const ACTION_CONFIRM = 1;
 export const ACTION_PAUSE = 2;
+export const ACTION_FLARE = 4;
+export const ACTION_CHALK = 8;
 
 const DIRECTION_KEYS = {
   ArrowUp: 0, KeyW: 0,
@@ -13,6 +15,8 @@ const DIRECTION_KEYS = {
 };
 const CONFIRM = new Set(['Space', 'Enter']);
 const PAUSE = new Set(['KeyP', 'Escape']);
+const FLARE = new Set(['KeyF']);
+const CHALK = new Set(['KeyC']);
 
 export function createInput(target) {
   const held = [];
@@ -28,6 +32,10 @@ export function createInput(target) {
       if (!event.repeat) actions |= ACTION_CONFIRM;
     } else if (PAUSE.has(event.code)) {
       if (!event.repeat) actions |= ACTION_PAUSE;
+    } else if (FLARE.has(event.code)) {
+      if (!event.repeat) actions |= ACTION_FLARE;
+    } else if (CHALK.has(event.code)) {
+      if (!event.repeat) actions |= ACTION_CHALK;
     } else {
       return;
     }

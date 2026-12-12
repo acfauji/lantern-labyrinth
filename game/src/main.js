@@ -6,7 +6,10 @@
 import { STEP } from './config.js';
 import { createRandom } from './random.js';
 import { createWorld, stepWorld, EVENT_HIT, EVENT_KEY, EVENT_OIL, EVENT_CLEAR, EVENT_DEAD, EVENT_LOCKED } from './world.js';
-import { createInput, ACTION_CONFIRM, ACTION_PAUSE } from './input.js';
+import { createInput, ACTION_CONFIRM, ACTION_PAUSE, ACTION_FLARE, ACTION_CHALK } from './input.js';
+import { castFlare } from './entities/flare.js';
+import { toggleChalk } from './entities/chalk.js';
+import { revealCells } from './world.js';
 import {
   createRenderer,
   SCREEN_TITLE,
@@ -138,6 +141,10 @@ function runGame() {
       runScore = 0;
       screen = SCREEN_TITLE;
       state = createWorld(3, runSeed);
+    } else if (screen === SCREEN_PLAY && actions & ACTION_FLARE) {
+      castFlare(state, revealCells) || announce('The lantern is too low for a flare');
+    } else if (screen === SCREEN_PLAY && actions & ACTION_CHALK) {
+      toggleChalk(state);
     } else if (screen === SCREEN_PLAY && actions & ACTION_PAUSE) {
       screen = SCREEN_PAUSED;
       announce('Paused.');

@@ -7,6 +7,7 @@ import { createRandom } from './random.js';
 import { generateLevel } from './level-gen/generator.js';
 import { createPlayer, updatePlayer, playerPosition, respawnPlayer } from './entities/player.js';
 import { collectPickups, keysHeld, PICK_KEY, PICK_OIL, EXIT_LOCKED, EXIT_OPEN } from './entities/pickups.js';
+import { stepFlares } from './entities/flare.js';
 import { createGhosts, PERSONALITIES } from './ghost-ai/roster.js';
 import { updateGhost, ghostPosition, scatterGhosts } from './ghost-ai/ghost.js';
 import { LANTERN, PLAYER, RUN, GHOST } from './config.js';
@@ -47,9 +48,31 @@ export function createWorld(levelNumber, runSeed) {
     speedrun: null,
     speedrunIndex: 0,
     flash: 0,
+    flares: [],
+    chalk: [],
   };
   revealAround(state, player.x, player.y, true);
   return state;
+}
+
+/** Reveal a circle of the maze for good; the flare's reveal keeps what it touched. */
+export function revealCells(state, x, y, radius) {
+  const r = Math.ceil(radius);
+  let gained = 0;
+  for (let dy = -r; dy <= r; dy += 1) {
+    for (let dx = -r; dx <= r; dx += 1) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= state.grid.width || ny >= state.grid.height) continue;
+      if (Math.hypot(dx, dy) > radius) continue;
+      const at = ny * state.grid.width + nx;
+      if (!state.revealed[at]) {
+        state.revealed[at] = 1;
+        gained += 1;
+      }
+    }
+  }
+  if (gained > 0) state.score += gained * RUN.scoreCell;
 }
 
 /** Radius in cells the lantern lights at the current fuel. */
@@ -87,6 +110,7 @@ function sameCell(a, b) {
  */
 export function stepWorld(state, dt, wantedDir) {
   if (state.status !== 'play') return 0;
+  stepFlares(state, dt);
   let events = 0;
   state.elapsed += dt;
   state.time = Math.max(0, state.time - dt);

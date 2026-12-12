@@ -3,6 +3,7 @@
 // 0..1 per cell, reused every frame.
 
 import { lanternRadius } from '../world.js';
+import { flareLight } from '../entities/flare.js';
 
 export function computeLight(state, out) {
   const { grid, player, revealed } = state;
@@ -17,6 +18,10 @@ export function computeLight(state, out) {
       if (d <= radius) value = 0.55 + 0.45 * (1 - d / radius);
       else if (revealed[at]) value = 0.42;
       out[at] = value;
+      if (state.flares) {
+        const burst = flareLight(state, x, y);
+        if (burst > value) out[at] = burst;
+      }
     }
   }
   return out;

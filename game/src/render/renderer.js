@@ -17,6 +17,7 @@ import {
 } from './sprites.js';
 import { drawHud, drawLegend } from '../hud/hud.js';
 import { drawMinimap } from './minimap.js';
+import { FLARE } from '../entities/flare.js';
 import { ghostPosition } from '../ghost-ai/ghost.js';
 import { playerPosition } from '../entities/player.js';
 import { speedrunPosition } from '../world.js';
@@ -103,6 +104,41 @@ export function createRenderer(canvas) {
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
+    }
+  }
+
+  /** The chalk Xs the run left at junctions, under everything that moves. */
+  function drawChalk(state) {
+    for (const mark of state.chalk ?? []) {
+      const p = center(mark.x, mark.y);
+      ctx.strokeStyle = 'rgba(226,236,248,0.85)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(p.x - 7, p.y - 7);
+      ctx.lineTo(p.x + 7, p.y + 7);
+      ctx.moveTo(p.x + 7, p.y - 7);
+      ctx.lineTo(p.x - 7, p.y + 7);
+      ctx.stroke();
+    }
+  }
+
+  /** The flare's burst: a bright ring that fades as it spends itself. */
+  function drawFlares(state) {
+    for (const flare of state.flares ?? []) {
+      const p = center(flare.x, flare.y);
+      const fade = Math.min(1, flare.life / FLARE.life);
+      const r = FLARE.radius * CELL * (0.55 + 0.45 * fade);
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      glow.addColorStop(0, `rgba(255,214,140,${0.34 * fade})`);
+      glow.addColorStop(0.7, `rgba(255,178,84,${0.16 * fade})`);
+      glow.addColorStop(1, 'rgba(255,178,84,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
+      ctx.strokeStyle = `rgba(255,206,128,${0.5 * fade})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r * 0.98, 0, Math.PI * 2);
+      ctx.stroke();
     }
   }
 
@@ -242,6 +278,8 @@ export function createRenderer(canvas) {
     ctx.save();
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
     drawMaze(state);
+    drawChalk(state);
+    drawFlares(state);
     drawItems(state);
     drawActors(state);
     ctx.restore();
@@ -250,7 +288,7 @@ export function createRenderer(canvas) {
       drawHud(ctx, state, { bestLabel: 'BEST', bestValue: String(ui.best ?? 0), ghostLabel: 'this browser' });
       drawPanel('LANTERN LABYRINTH', [
         'The light is the map. Carry it; the maze remembers.',
-        'WASD / arrows to move  ·  P to pause',
+        'WASD / arrows to move  ·  F flare  ·  C chalk  ·  P pause',
       ], 'Press Space or click to enter the dark');
       drawLeaderboard(ui.leaderLines ?? [], 40, VIEW.height - 150, 'LOCAL LEADERBOARD');
       return;
