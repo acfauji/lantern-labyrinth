@@ -119,9 +119,8 @@ export function drawHud(ctx, state, extra) {
   }
 }
 
-/** A small legend under the maze: what each colour means, for a first-time player. */
+/** A legible legend under the maze: what each colour means, for a first-time player. */
 export function drawLegend(ctx) {
-  const y = VIEW.height - 22;
   const items = [
     ['#ffd479', 'you'],
     ['#ff5e8a', 'chaser'],
@@ -131,16 +130,26 @@ export function drawLegend(ctx) {
     ['#8ad4ff', 'oil'],
     ['#58e6c0', 'exit'],
   ];
-  let x = 40;
-  ctx.font = `500 12px ${FONT}`;
+  ctx.font = `600 14px ${FONT}`;
+  const gap = 30;
+  let width = 24;
+  for (const [, name] of items) width += ctx.measureText(name).width + gap;
+  const x0 = (VIEW.width - width + gap) / 2;
+  const y = VIEW.height - 30;
+  ctx.fillStyle = 'rgba(8,13,21,0.88)';
+  ctx.fillRect(x0 - 16, y - 19, width + 16, 38);
+  ctx.strokeStyle = '#1d3044';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x0 - 15.5, y - 18.5, width + 15, 37);
+  let x = x0;
   ctx.textBaseline = 'middle';
   for (const [color, name] of items) {
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.arc(x + 5, y, 5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = PALETTE.muted;
-    ctx.fillText(name, x + 9, y + 1);
-    x += 22 + ctx.measureText(name).width;
+    ctx.fillStyle = PALETTE.text;
+    ctx.fillText(name, x + 15, y + 1);
+    x += 15 + ctx.measureText(name).width + gap;
   }
 }

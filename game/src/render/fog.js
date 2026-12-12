@@ -15,7 +15,7 @@ export function computeLight(state, out) {
       const d = Math.hypot(x - px, y - py);
       let value = 0;
       if (d <= radius) value = 0.55 + 0.45 * (1 - d / radius);
-      else if (revealed[at]) value = 0.2;
+      else if (revealed[at]) value = 0.42;
       out[at] = value;
     }
   }
