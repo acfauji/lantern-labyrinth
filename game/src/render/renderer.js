@@ -17,6 +17,7 @@ import {
 } from './sprites.js';
 import { drawHud, drawLegend } from '../hud/hud.js';
 import { drawMinimap } from './minimap.js';
+import { drawObjectives } from '../hud/objectives.js';
 import { FLARE } from '../entities/flare.js';
 import { ghostPosition } from '../ghost-ai/ghost.js';
 import { playerPosition } from '../entities/player.js';
@@ -300,6 +301,7 @@ export function createRenderer(canvas) {
       ghostLabel: ui.speedrunBest ? `speedrun ${ui.speedrunBest.toFixed(1)}s` : 'no speedrun yet',
     });
     drawMinimap(ctx, state);
+    drawObjectives(ctx, state);
     drawLegend(ctx);
 
     if (screen === SCREEN_PAUSED) {
