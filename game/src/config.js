@@ -21,6 +21,12 @@ export const PLAYER = {
   invulnerable: 1.6,   // seconds after a hit
 };
 
+export const SPRINT = {
+  multiplier: 1.7,   // cells a second, relative to a walk
+  extraDrain: 2.4,   // lantern percent a second while the sprint holds
+  minFuel: 6,        // the lantern stops sprinting below this
+};
+
 export const GHOST = {
   speedNear: 2.35,     // cells a second, base
   speedPerLevel: 0.035,

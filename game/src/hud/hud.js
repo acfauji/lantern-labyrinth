@@ -133,6 +133,7 @@ export function drawLegend(ctx) {
   const tools = [
     ['F', 'flare'],
     ['C', 'chalk'],
+    ['⇧', 'sprint'],
   ];
   ctx.font = `600 14px ${FONT}`;
   const gap = 30;

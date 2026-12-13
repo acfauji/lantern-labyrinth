@@ -289,7 +289,7 @@ export function createRenderer(canvas) {
       drawHud(ctx, state, { bestLabel: 'BEST', bestValue: String(ui.best ?? 0), ghostLabel: 'this browser' });
       drawPanel('LANTERN LABYRINTH', [
         'The light is the map. Carry it; the maze remembers.',
-        'WASD / arrows to move  ·  F flare  ·  C chalk  ·  P pause',
+        'WASD / arrows to move  ·  Shift sprint  ·  F flare  ·  C chalk  ·  P pause',
       ], 'Press Space or click to enter the dark');
       drawLeaderboard(ui.leaderLines ?? [], 40, VIEW.height - 150, 'LOCAL LEADERBOARD');
       return;

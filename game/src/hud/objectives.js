@@ -6,6 +6,7 @@ import { FONT, PALETTE, RUN } from '../config.js';
 import { keysHeld } from '../entities/pickups.js';
 import { CHALK } from '../entities/chalk.js';
 import { FLARE } from '../entities/flare.js';
+import { SPRINT } from '../config.js';
 
 /** The time a level asks for: the clock every level starts with is its par. */
 export function parSeconds(level) {
@@ -21,7 +22,7 @@ export function drawObjectives(ctx, state) {
   const x = 1082;
   const y = 304;
   const width = 186;
-  const height = 132;
+  const height = 150;
   const keys = keysHeld(state.levelData);
   const par = parSeconds(state.level);
   const rows = [
@@ -30,6 +31,7 @@ export function drawObjectives(ctx, state) {
     [`par ${clock(par)}`, state.time > 0],
     [`chalk ${state.chalk.length}/${CHALK.max}`, state.chalk.length > 0],
     [`flare ${state.fuel >= FLARE.minFuel ? 'ready' : 'too low'}`, state.fuel >= FLARE.minFuel],
+    [`sprint ${state.fuel > SPRINT.minFuel ? 'shift' : 'too low'}`, state.fuel > SPRINT.minFuel],
   ];
 
   ctx.fillStyle = 'rgba(8,13,21,0.92)';

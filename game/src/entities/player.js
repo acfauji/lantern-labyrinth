@@ -24,7 +24,7 @@ function dirFor(dx, dy) {
 }
 
 /** Advance the player `dt` seconds toward `wantedDir` (a DIRS index or -1). */
-export function updatePlayer(player, grid, dt, wantedDir) {
+export function updatePlayer(player, grid, dt, wantedDir, speedScale = 1) {
   if (player.invulnerable > 0) player.invulnerable = Math.max(0, player.invulnerable - dt);
   if (!player.moving && wantedDir >= 0) {
     const dir = DIRS[wantedDir];
@@ -37,7 +37,7 @@ export function updatePlayer(player, grid, dt, wantedDir) {
     }
   }
   if (!player.moving) return null;
-  player.t += dt * PLAYER.speed;
+  player.t += dt * PLAYER.speed * speedScale;
   if (player.t >= 1) {
     player.x = player.fromX + DIRS[player.facing].dx;
     player.y = player.fromY + DIRS[player.facing].dy;

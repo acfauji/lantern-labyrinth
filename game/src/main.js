@@ -155,7 +155,7 @@ function runGame() {
   }
 
   function step() {
-    const events = stepWorld(state, STEP, input.direction());
+    const events = stepWorld(state, STEP, input.direction(), input.sprinting());
     if (events & EVENT_KEY) announce(`Key ${state.keys}.`);
     if (events & EVENT_OIL) announce('Lantern refilled.');
     if (events & EVENT_LOCKED) announce('The gate is locked.');

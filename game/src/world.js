@@ -10,7 +10,7 @@ import { collectPickups, keysHeld, PICK_KEY, PICK_OIL, EXIT_LOCKED, EXIT_OPEN } 
 import { stepFlares } from './entities/flare.js';
 import { createGhosts, PERSONALITIES } from './ghost-ai/roster.js';
 import { updateGhost, ghostPosition, scatterGhosts } from './ghost-ai/ghost.js';
-import { LANTERN, PLAYER, RUN, GHOST } from './config.js';
+import { LANTERN, PLAYER, RUN, GHOST , SPRINT } from './config.js';
 
 export const EVENT_HIT = 1;
 export const EVENT_KEY = 2;
@@ -108,17 +108,19 @@ function sameCell(a, b) {
  * One fixed step. `wantedDir` is a direction index (see grid DIRS) or -1.
  * Returns a bit mask of EVENT_*.
  */
-export function stepWorld(state, dt, wantedDir) {
+export function stepWorld(state, dt, wantedDir, sprint = false) {
   if (state.status !== 'play') return 0;
   stepFlares(state, dt);
+  const sprinting = Boolean(sprint) && state.fuel > SPRINT.minFuel && (state.player.moving || wantedDir >= 0);
+  state.sprinting = sprinting;
   let events = 0;
   state.elapsed += dt;
   state.time = Math.max(0, state.time - dt);
-  state.fuel = Math.max(0, state.fuel - (LANTERN.drainBase + state.level * LANTERN.drainPerLevel) * dt);
+  state.fuel = Math.max(0, state.fuel - (LANTERN.drainBase + state.level * LANTERN.drainPerLevel) * dt - (sprinting ? SPRINT.extraDrain * dt : 0));
   if (state.messageTimer > 0) state.messageTimer = Math.max(0, state.messageTimer - dt);
   if (state.shake > 0) state.shake = Math.max(0, state.shake - dt);
 
-  const arrived = updatePlayer(state.player, state.grid, dt, wantedDir);
+  const arrived = updatePlayer(state.player, state.grid, dt, wantedDir, sprinting ? SPRINT.multiplier : 1);
   revealAround(state, state.player.x, state.player.y, false);
 
   if (arrived) {
