@@ -109,12 +109,12 @@ export function drawHud(ctx, state, extra) {
     const alpha = Math.min(1, state.messageTimer * 2);
     ctx.globalAlpha = alpha;
     ctx.fillStyle = '#0e1a26';
-    ctx.font = `600 17px ${FONT}`;
+    ctx.font = `600 14px ${FONT}`;
     const textWidth = ctx.measureText(state.message).width;
-    ctx.fillRect(VIEW.width / 2 - textWidth / 2 - 18, HUD_HEIGHT + 14, textWidth + 36, 36);
+    ctx.fillRect(VIEW.width / 2 - textWidth / 2 - 14, HUD_HEIGHT + 12, textWidth + 28, 28);
     ctx.strokeStyle = '#2a4157';
-    ctx.strokeRect(VIEW.width / 2 - textWidth / 2 - 18.5, HUD_HEIGHT + 13.5, textWidth + 37, 37);
-    text(ctx, state.message, VIEW.width / 2, HUD_HEIGHT + 39, 17, PALETTE.text, 'center', '600');
+    ctx.strokeRect(VIEW.width / 2 - textWidth / 2 - 14.5, HUD_HEIGHT + 11.5, textWidth + 29, 29);
+    text(ctx, state.message, VIEW.width / 2, HUD_HEIGHT + 32, 14, PALETTE.text, 'center', '600');
     ctx.globalAlpha = 1;
   }
 }

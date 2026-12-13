@@ -29,10 +29,10 @@ export function drawMinimap(ctx, state) {
   const percent = exploredPercent(state);
 
   ctx.fillStyle = 'rgba(8,13,21,0.92)';
-  ctx.fillRect(x, y, PANEL.width, h + 62);
+  ctx.fillRect(x, y, PANEL.width, h + 50);
   ctx.strokeStyle = '#1d3044';
   ctx.lineWidth = 1;
-  ctx.strokeRect(x + 0.5, y + 0.5, PANEL.width - 1, h + 61);
+  ctx.strokeRect(x + 0.5, y + 0.5, PANEL.width - 1, h + 49);
 
   ctx.font = '600 10px "Inter", system-ui, sans-serif';
   ctx.fillStyle = PALETTE.muted;
@@ -129,6 +129,4 @@ export function drawMinimap(ctx, state) {
   ctx.fillStyle = PALETTE.muted;
   ctx.textAlign = 'left';
   ctx.fillText(`${keysHeld(state.levelData)}/${RUN.keysPerLevel} keys  ·  level ${state.level}/${RUN.maxLevels}`, x + 10, y + h + 44);
-  ctx.fillStyle = '#4d7fa4';
-  ctx.fillText('fills as you walk', x + 10, y + h + 56);
 }

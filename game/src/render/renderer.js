@@ -17,7 +17,7 @@ import {
 } from './sprites.js';
 import { drawHud, drawLegend } from '../hud/hud.js';
 import { drawMinimap } from './minimap.js';
-import { drawObjectives } from '../hud/objectives.js';
+import { drawObjectives, parSeconds as parOf } from '../hud/objectives.js';
 import { FLARE } from '../entities/flare.js';
 import { ghostPosition } from '../ghost-ai/ghost.js';
 import { playerPosition } from '../entities/player.js';
@@ -43,6 +43,11 @@ function text(ctx, value, x, y, size, color, align = 'left', weight = '500') {
   ctx.textAlign = align;
   ctx.textBaseline = 'alphabetic';
   ctx.fillText(value, x, y);
+}
+
+function clockOf(seconds) {
+  const s = Math.max(0, Math.ceil(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
 function mix(hexA, hexB, t) {
@@ -163,9 +168,20 @@ export function createRenderer(canvas) {
       drawKey(ctx, p.x, p.y, time);
     }
     const exit = center(level.exit.x, level.exit.y);
-    if (litAt(state, level.exit.x, level.exit.y) > 0) {
-      drawExit(ctx, exit.x, exit.y, state.keys >= RUN.keysPerLevel, time);
-    }
+    const lit = litAt(state, level.exit.x, level.exit.y);
+    // The way out is marked, not hidden: a faint beacon through the dark so a run
+    // always has a direction, bright and certain once the lantern finds it.
+    const pulse = 0.5 + 0.5 * Math.sin(time * 2.1);
+    const beacon = lit > 0 ? 1 : 0.16 + 0.1 * pulse;
+    const glowR = lit > 0 ? 46 : 34;
+    const glow = ctx.createRadialGradient(exit.x, exit.y, 0, exit.x, exit.y, glowR);
+    glow.addColorStop(0, `rgba(88,230,192,${0.34 * beacon})`);
+    glow.addColorStop(1, 'rgba(88,230,192,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(exit.x - glowR, exit.y - glowR, glowR * 2, glowR * 2);
+    ctx.globalAlpha = beacon;
+    drawExit(ctx, exit.x, exit.y, state.keys >= RUN.keysPerLevel, time);
+    ctx.globalAlpha = 1;
   }
 
   function drawActors(state) {
@@ -308,8 +324,8 @@ export function createRenderer(canvas) {
       drawPanel('PAUSED', ['The lantern waits.', `Score ${state.score}  ·  Level ${state.level}`], 'Press P to continue');
     } else if (screen === SCREEN_CLEAR) {
       drawPanel('LEVEL CLEAR', [
-        `Time left ${Math.ceil(state.time)}s  ·  Lantern ${Math.round(state.fuel)}%`,
-        `Clear bonus +${state.cleared}`,
+        `Par ${clockOf(parOf(state.level))}  ·  ${clockOf(state.time)} left on the clock`,
+        `Lantern ${Math.round(state.fuel)}%  ·  clear bonus +${state.cleared}`,
         ui.speedrunLine ?? '',
       ], 'Press Space for the next level', PALETTE.exit);
     } else if (screen === SCREEN_OVER) {
