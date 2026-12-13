@@ -123,8 +123,8 @@ export function stageShot(name, state) {
     state.player.y = player.y;
     state.fuel = Math.max(state.fuel, 82);
     state.flares = [{ x: state.player.x, y: state.player.y, life: FLARE.life * 0.8 }];
-    state.message = 'A flare burns the dark open';
-    state.messageTimer = 2.4;
+    state.message = '';
+    state.messageTimer = 0;
   } else if (name === 'hunt') {
     advance(state, 12, null);
     state.status = 'play';

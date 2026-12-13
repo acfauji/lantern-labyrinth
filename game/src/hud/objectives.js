@@ -20,7 +20,7 @@ function clock(seconds) {
 
 export function drawObjectives(ctx, state) {
   const x = 1082;
-  const y = 304;
+  const y = 300;
   const width = 186;
   const height = 150;
   const keys = keysHeld(state.levelData);

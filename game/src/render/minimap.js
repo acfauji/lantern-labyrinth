@@ -8,7 +8,7 @@ import { wallAt, NORTH, EAST, SOUTH, WEST } from '../level-gen/grid.js';
 import { keysHeld } from '../entities/pickups.js';
 import { lanternRadius } from '../world.js';
 
-const PANEL = { x: 1082, y: 112, width: 186 };
+const PANEL = { x: 1082, y: 106, width: 186 };
 const CELL = 6;
 
 /** Share of the maze's floor the lantern has touched, 0..100. */

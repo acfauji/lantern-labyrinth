@@ -57,11 +57,11 @@ export const RUN = {
 
 export const PALETTE = {
   backdrop: '#05080f',
-  floor: '#0b121d',
-  floorSeen: '#111a28',
-  floorLit: '#1c2839',
-  wall: '#243a50',
-  wallSeen: '#2e4a63',
+  floor: '#0d1522',
+  floorSeen: '#172335',
+  floorLit: '#243449',
+  wall: '#2e4a63',
+  wallSeen: '#3f6182',
   wallLit: '#7fb2d2',
   lantern: '#ffc46b',
   player: '#ffd479',
